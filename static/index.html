@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Usage | Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><div><b>NORTHSTAR</b><small>OPERATIONS</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#"><span>▦</span> Overview</a>
+    <a class="nav" href="#services"><span>◫</span> Services</a>
+    <div class="sidebar-bottom"><span class="live-dot"></span> DATA PIPELINE LIVE<small>30-day usage window</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">OPERATIONS / SERVICE INTELLIGENCE</div><h1>Service overview</h1></div>
+      <div class="top-right"><span class="status-pill"><i></i> SYSTEM ONLINE</span><div class="avatar">SV</div></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">DAILY BRIEFING</p><h2>Know what needs attention.</h2>
+      <p class="muted">A clear view of usage, reliability and spend across your services.</p></div>
+      <div class="date-chip" id="date-window">Loading reporting window…</div>
+    </section>
+
+    <section class="filters panel">
+      <div class="filter-title">FILTER VIEW</div>
+      <label>Service<select id="service-filter"><option value="all">All services</option></select></label>
+      <label>From<input id="start-date" type="date"></label>
+      <label>To<input id="end-date" type="date"></label>
+      <label class="search-label">Search<input id="search" type="search" placeholder="Service or region…"></label>
+      <button id="reset" class="reset-btn">Reset</button>
+    </section>
+
+    <section class="metrics" id="metrics">
+      <article class="metric panel"><div class="metric-head">TOTAL REQUESTS <span>↗</span></div><strong id="requests">—</strong><small>Across selected services</small></article>
+      <article class="metric panel"><div class="metric-head">ERROR RATE <span class="metric-icon">!</span></div><strong id="error-rate">—</strong><small id="error-count">Recorded failed requests</small></article>
+      <article class="metric panel"><div class="metric-head">TOTAL COST <span>$</span></div><strong id="cost">—</strong><small>Validated cost · USD</small></article>
+      <article class="metric panel"><div class="metric-head">AVG. P95 LATENCY <span>◷</span></div><strong id="latency">—</strong><small>Milliseconds · available observations</small></article>
+    </section>
+
+    <section class="alert-section">
+      <div class="section-heading"><div><p class="eyebrow">SIGNALS</p><h3>Needs your attention</h3></div><span class="subtle" id="alert-count">Checking trends…</span></div>
+      <div id="alerts" class="alerts"></div>
+    </section>
+
+    <section class="charts">
+      <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">VOLUME</p><h3>Daily request traffic</h3></div><span class="legend-dot blue">Requests</span></div><div class="chart-wrap"><canvas id="traffic-chart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">RELIABILITY</p><h3>Daily error rate</h3></div><span class="legend-dot coral">Error rate</span></div><div class="chart-wrap"><canvas id="error-chart"></canvas></div></article>
+    </section>
+
+    <section class="panel table-panel" id="services">
+      <div class="panel-heading"><div><p class="eyebrow">SERVICE BREAKDOWN</p><h3>Performance by service</h3></div><span class="subtle">Sorted by request volume</span></div>
+      <div class="table-scroll"><table><thead><tr><th>SERVICE</th><th>REGION</th><th>REQUESTS</th><th>ERROR RATE</th><th>AVG P95</th><th>COST (USD)</th><th>STATUS</th></tr></thead><tbody id="service-rows"><tr><td colspan="7">Loading service data…</td></tr></tbody></table></div>
+    </section>
+
+    <footer><span>Built for operational decisions</span><span id="quality-note">Data quality checks loading…</span></footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
